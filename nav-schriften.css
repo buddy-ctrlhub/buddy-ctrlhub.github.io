@@ -1,0 +1,43 @@
+/* Link vom Hub zur Schriften-Demo, unten rechts, mindestens 44 px hoch. */
+.to-schriften {
+  position: fixed;
+  inset-inline-end: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--gold, #f5c518);
+  background: rgba(10, 14, 39, 0.92);
+  color: var(--gold, #f5c518);
+  font-family: "Satoshi", system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.to-schriften:hover,
+.to-schriften:focus-visible {
+  background: var(--gold, #f5c518);
+  color: var(--bg, #0a0e27);
+}
+.to-schriften::after { content: "←"; }
+html[dir="rtl"] .to-schriften::after { content: "→"; }
+
+/* Sprunglink: in RTL lag er bei left:-9999px links außerhalb und erzeugte
+   einen leeren waagerechten Scrollbereich. Jetzt nur noch senkrecht versteckt. */
+.skip-link {
+  left: 0;
+  right: auto;
+  top: 0;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+  transform: none;
+}

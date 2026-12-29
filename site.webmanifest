@@ -1,0 +1,23 @@
+{
+  "name": "Alaa Alali – Websites für Läden im Landkreis Cham",
+  "short_name": "Alaa Alali",
+  "description": "Websites für Läden in Cham, Furth im Wald und Bad Kötzting.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5eee1",
+  "theme_color": "#f5eee1",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
