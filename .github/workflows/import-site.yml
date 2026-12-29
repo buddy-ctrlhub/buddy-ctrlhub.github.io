@@ -1,0 +1,39 @@
+name: import-site
+
+on:
+  push:
+    paths:
+      - '.github/workflows/import-site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Archiv laden und prüfen
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/p1 'https://envs.sh/VMjI4Wqv.aa'
+          curl -fsSL -o /tmp/p2 'https://envs.sh/2Qvh8G16.ab'
+          curl -fsSL -o /tmp/p3 'https://envs.sh/hzxs6KUl.ac'
+          cat /tmp/p1 /tmp/p2 /tmp/p3 > /tmp/site.tgz
+          echo 'b4d1f66d8f4ffd81d1a04d495f0c783227a0a103da9413e49ca14a8ec9b69eee  /tmp/site.tgz' | sha256sum -c -
+          mkdir -p /tmp/site
+          tar xzf /tmp/site.tgz -C /tmp/site
+          find /tmp/site -type f | wc -l
+
+      - name: Dateien einspielen und committen
+        run: |
+          set -euo pipefail
+          cp -a /tmp/site/. .
+          rm -f README.md
+          git config user.name 'Alaa Alali'
+          git config user.email 'alaasagt.nein@gmail.com'
+          git add -A -- ':!.github'
+          git commit -m 'Seite: Hub mit 8 Sprachen und Schriften-Demo veröffentlichen'
+          git push origin HEAD:main
